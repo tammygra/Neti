@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صبحانه‌سرای ساج | روایتی کهن به دور آتش</title>
+<meta name="description" content="منوی صبحانه‌سرای ساج — روایتی کهن به دور آتش">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#8c1d2f; --red-dark:#6d1424; --navy:#1d2a4a; --navy-dark:#141f38;
+  --cream:#faf3e7; --paper:#fffaf1; --gold:#c79a3b; --ink:#2b2118; --muted:#7a6a58;
+  --line:#e8dcc6;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);
+  font-family:"Vazirmatn",Tahoma,"Segoe UI",system-ui,sans-serif;line-height:1.8}
+/* embroidery-style diamond strip */
+.strip{height:14px;background:
+  repeating-linear-gradient(45deg,var(--red) 0 10px,transparent 10px 20px),
+  repeating-linear-gradient(-45deg,var(--gold) 0 10px,transparent 10px 20px),
+  var(--navy);background-size:20px 14px}
+header.hero{background:radial-gradient(120% 160% at 50% -20%,#2a3c66 0%,var(--navy) 55%,var(--navy-dark) 100%);
+  color:var(--cream);text-align:center;padding:3.2rem 1.25rem 2.8rem}
+.hero .latin{letter-spacing:.55em;text-indent:.55em;font-size:.8rem;color:var(--gold);font-weight:700;margin:0 0 .6rem}
+.hero .slogan{margin:0;color:#e9d9b8;font-size:1.05rem;font-weight:500}
+.hero h1{margin:.35rem 0 0;font-size:clamp(2.4rem,9vw,4rem);font-weight:900;line-height:1.25}
+.hero .rule{width:120px;height:3px;margin:1.1rem auto 0;border-radius:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.toolbar{position:sticky;top:0;z-index:20;background:rgba(250,243,231,.96);backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);padding:.7rem 1rem .55rem}
+.toolbar .inner{max-width:880px;margin:0 auto}
+.search{width:100%;padding:.65rem 1rem;border:1.5px solid var(--line);border-radius:999px;
+  background:var(--paper);font:inherit;font-size:1rem;color:var(--ink);outline:none}
+.search:focus{border-color:var(--red)}
+nav.cats{display:flex;gap:.45rem;overflow-x:auto;padding:.6rem 0 .25rem;scrollbar-width:none}
+nav.cats::-webkit-scrollbar{display:none}
+.pill{flex:0 0 auto;text-decoration:none;color:var(--navy);background:var(--paper);
+  border:1.5px solid var(--line);border-radius:999px;padding:.18rem .95rem;font-weight:700;font-size:.92rem}
+.pill.active,.pill:hover{background:var(--red);border-color:var(--red);color:#fff}
+main{max-width:880px;margin:0 auto;padding:0 1rem 7.5rem}
+.category{scroll-margin-top:150px;padding-top:2rem}
+.category h2{display:flex;align-items:center;gap:.9rem;color:var(--red-dark);
+  font-size:1.45rem;font-weight:900;margin:0 0 1rem}
+.category h2::before,.category h2::after{content:"";height:2px;flex:1;
+  background:repeating-linear-gradient(90deg,var(--gold) 0 8px,transparent 8px 14px)}
+.category h2::before{flex:0 0 26px}
+.items{display:grid;gap:.7rem}
+@media(min-width:680px){.items{grid-template-columns:1fr 1fr}}
+.item{display:flex;justify-content:space-between;gap:1rem;background:var(--paper);
+  border:1px solid var(--line);border-right:4px solid var(--red);border-radius:14px;padding:.85rem 1rem}
+.item h3{margin:0;font-size:1.08rem;font-weight:800;color:var(--navy)}
+.desc{margin:.15rem 0 0;color:var(--muted);font-size:.9rem;line-height:1.7}
+.item-side{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:.5rem;flex:0 0 auto}
+.price{font-weight:800;color:var(--red-dark);white-space:nowrap}
+.price small{font-weight:500;color:var(--muted);font-size:.78rem}
+.add{font:inherit;font-size:.88rem;font-weight:700;cursor:pointer;border-radius:999px;
+  border:1.5px solid var(--red);background:transparent;color:var(--red);padding:.12rem 1rem}
+.add:hover,.add:active{background:var(--red);color:#fff}
+.empty{display:none;text-align:center;color:var(--muted);padding:3rem 1rem}
+footer{background:var(--navy-dark);color:var(--cream);text-align:center;padding:2.4rem 1.25rem 8rem}
+footer .slogan{color:#e9d9b8;font-weight:700;margin:0 0 .8rem}
+footer p{margin:.25rem 0}
+footer .name{font-size:1.3rem;font-weight:900;margin-bottom:.6rem}
+/* tray */
+.tray-bar{position:fixed;bottom:1rem;right:1rem;left:1rem;z-index:30;max-width:560px;margin:0 auto;
+  display:none;align-items:center;justify-content:space-between;gap:1rem;cursor:pointer;
+  background:var(--red);color:#fff;border:none;border-radius:16px;padding:.85rem 1.2rem;
+  font:inherit;font-weight:800;box-shadow:0 10px 28px rgba(109,20,36,.35)}
+.tray-bar.show{display:flex}
+.tray-bar .count{background:#fff;color:var(--red-dark);border-radius:999px;padding:0 .7rem}
+.overlay{position:fixed;inset:0;z-index:40;background:rgba(20,31,56,.55);display:none}
+.overlay.show{display:block}
+.drawer{position:fixed;z-index:41;right:0;left:0;bottom:0;max-width:560px;margin:0 auto;
+  background:var(--paper);border-radius:20px 20px 0 0;padding:1.2rem 1.2rem 1.6rem;
+  transform:translateY(105%);transition:transform .25s ease;max-height:82vh;overflow:auto}
+.drawer.show{transform:none}
+.drawer h2{margin:0 0 .8rem;color:var(--navy);font-size:1.25rem;font-weight:900}
+.line{display:flex;align-items:center;justify-content:space-between;gap:.8rem;
+  padding:.55rem 0;border-bottom:1px dashed var(--line)}
+.line .nm{font-weight:700}
+.line .lp{color:var(--muted);font-size:.9rem;white-space:nowrap}
+.qty{display:flex;align-items:center;gap:.55rem}
+.qty button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--red);
+  background:transparent;color:var(--red);font:inherit;font-weight:900;cursor:pointer;line-height:1}
+.qty .n{min-width:1.6em;text-align:center;font-weight:800}
+.total{display:flex;justify-content:space-between;font-weight:900;font-size:1.1rem;
+  color:var(--red-dark);padding:.9rem 0 .4rem}
+.copy{width:100%;font:inherit;font-weight:800;cursor:pointer;border:none;border-radius:14px;
+  background:var(--navy);color:#fff;padding:.8rem;margin-top:.6rem}
+.copy.done{background:#2e7d4f}
+.close{float:left;background:none;border:none;font:inherit;font-size:1.3rem;cursor:pointer;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="strip"></div>
+<header class="hero">
+  <p class="latin">SAJ</p>
+  <p class="slogan">روایتی کهن به دور آتش</p>
+  <h1>صبحانه‌سرای ساج</h1>
+  <div class="rule"></div>
+</header>
+<div class="toolbar"><div class="inner">
+  <input class="search" id="search" type="search" placeholder="جستجو در منو…" aria-label="جستجو در منو">
+  <nav class="cats"><a class="pill" href="#cat-0">صبحانه سرد</a><a class="pill" href="#cat-1">افزودنی ها (صبحانه سرد)</a><a class="pill" href="#cat-2">نیمروها</a><a class="pill" href="#cat-3">املت ها</a><a class="pill" href="#cat-4">افزودنی ها (صبحانه گرم)</a><a class="pill" href="#cat-5">آش ها</a><a class="pill" href="#cat-6">شیرینی</a><a class="pill" href="#cat-7">نوشیدنی‌های گرم</a><a class="pill" href="#cat-8">نوشیدنی‌های سرد</a></nav>
+</div></div>
+<main>
+<section class="category" id="cat-0">
+      <h2><span>صبحانه سرد</span></h2>
+      <div class="items"><article class="item" data-id="0-0" data-name="سینی ایرانی" data-desc="پنیر و کره و گردو، مربا، خامه" data-price="500000">
+          <div class="item-main"><h3>سینی ایرانی</h3><p class="desc">پنیر و کره و گردو، مربا، خامه</p></div>
+          <div class="item-side"><span class="price">۵۰۰٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن سینی ایرانی به سینی سفارش">افزودن</button></div>
+        </article><article class="item" data-id="0-1" data-name="سینی عسل" data-desc="عسل، کره، روغن حیوانی، سرشیر" data-price="600000">
+          <div class="item-main"><h3>سینی عسل</h3><p class="desc">عسل، کره، روغن حیوانی، سرشیر</p></div>
+          <div class="item-side"><span class="price">۶۰۰٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن سینی عسل به سینی سفارش">افزودن</button></div>
+        </article><article class="item" data-id="0-2" data-name="سینی ارده و شیره" data-desc="ارده، شیرۀ انگور، شیرۀ خرما، شیرۀ سیب" data-price="400000">
+          <div class="item-main"><h3>سینی ارده و شیره</h3><p class="desc">ارده، شیرۀ انگور، شیرۀ خرما، شیرۀ سیب</p></div>
+          <div class="item-side"><span class="price">۴۰۰٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن سینی ارده و شیره به سینی سفارش">افزودن</button></div>
+        </article><article class="item" data-id="0-3" data-name="سینی مربا" data-desc="کره، مربای به، سیب، کدو و هویج" data-price="400000">
+          <div class="item-main"><h3>سینی مربا</h3><p class="desc">کره، مربای به، سیب، کدو و هویج</p></div>
+          <div class="item-side"><span class="price">۴۰۰٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن سینی مربا به سینی سفارش">افزودن</button></div>
+        </article><article class="item" data-id="0-4" data-name="سینی پنیر" data-desc="پنیر،سبزی،گردو،گوجه وخیار" data-price="320000">
+          <div class="item-main"><h3>سینی پنیر</h3><p class="desc">پنیر،سبزی،گردو،گوجه وخیار</p></div>
+          <div class="item-side"><span class="price">۳۲۰٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن سینی پنیر به سینی سفارش">افزودن</button></div>
+        </article><article class="item" data-id="0-5" data-name="نان و ماست محلی" data-desc="" data-price="150000">
+          <div class="item-main"><h3>نان و ماست محلی</h3></div>
+          <div class="item-side"><span class="price">۱۵۰٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن نان و ماست محلی به سینی سفارش">افزودن</button></div>
+        </article><article class="item" data-id="0-6" data-name="کره و سولکه" data-desc="" data-price="180000">
+          <div class="item-main"><h3>کره و سولکه</h3></div>
+          <div class="item-side"><span class="price">۱۸۰٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن کره و سولکه به سینی سفارش">افزودن</button></div>
+        </article></div>
+    </section><section class="category" id="cat-1">
+      <h2><span>افزودنی ها (صبحانه سرد)</span></h2>
+      <div class="items"><article class="item" data-id="1-0" data-name="گردو" data-desc="" data-price="100000">
+          <div class="item-main"><h3>گردو</h3></div>
+          <div class="item-side"><span class="price">۱۰۰٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن گردو به سینی سفارش">افزودن</button></div>
+        </article><article class="item" data-id="1-1" data-name="زیتون" data-desc="" data-price="120000">
+          <div class="item-main"><h3>زیتون</h3></div>
+          <div class="item-side"><span class="price">۱۲۰٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن زیتون به سینی سفارش">افزودن</button></div>
+        </article><article class="item" data-id="1-2" data-name="مربا" data-desc="" data-price="100000">
+          <div class="item-main"><h3>مربا</h3></div>
+          <div class="item-side"><span class="price">۱۰۰٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن مربا به سینی سفارش">افزودن</button></div>
+        </article><article class="item" data-id="1-3" data-name="عسل" data-desc="" data-price="150000">
+          <div class="item-main"><h3>عسل</h3></div>
+          <div class="item-side"><span class="price">۱۵۰٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن عسل به سینی سفارش">افزودن</button></div>
+        </article><article class="item" data-id="1-4" data-name="خامه" data-desc="" data-price="100000">
+          <div class="item-main"><h3>خامه</h3></div>
+          <div class="item-side"><span class="price">۱۰۰٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن خامه به سینی سفارش">افزودن</button></div>
+        </article><article class="item" data-id="1-5" data-name="پنیر" data-desc="" data-price="100000">
+          <div class="item-main"><h3>پنیر</h3></div>
+          <div class="item-side"><span class="price">۱۰۰٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن پنیر به سینی سفارش">افزودن</button></div>
+        </article><article class="item" data-id="1-6" data-name="سرشیر" data-desc="" data-price="150000">
+          <div class="item-main"><h3>سرشیر</h3></div>
+          <div class="item-side"><span class="price">۱۵۰٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن سرشیر به سینی سفارش">افزودن</button></div>
+        </article><article class="item" data-id="1-7" data-name="کره" data-desc="" data-price="150000">
+          <div class="item-main"><h3>کره</h3></div>
+          <div class="item-side"><span class="price">۱۵۰٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن کره به سینی سفارش">افزودن</button></div>
+        </article><article class="item" data-id="1-8" data-name="سولکه" data-desc="" data-price="100000">
+          <div class="item-main"><h3>سولکه</h3></div>
+          <div class="item-side"><span class="price">۱۰۰٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن سولکه به سینی سفارش">افزودن</button></div>
+        </article><article class="item" data-id="1-9" data-name="گوجه و خیار" data-desc="" data-price="70000">
+          <div class="item-main"><h3>گوجه و خیار</h3></div>
+          <div class="item-side"><span class="price">۷۰٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن گوجه و خیار به سینی سفارش">افزودن</button></div>
+        </article><article class="item" data-id="1-10" data-name="سبزی" data-desc="" data-price="70000">
+          <div class="item-main"><h3>سبزی</h3></div>
+          <div class="item-side"><span class="price">۷۰٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن سبزی به سینی سفارش">افزودن</button></div>
+        </article><article class="item" data-id="1-11" data-name="ماست" data-desc="" data-price="80000">
+          <div class="item-main"><h3>ماست</h3></div>
+          <div class="item-side"><span class="price">۸۰٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن ماست به سینی سفارش">افزودن</button></div>
+        </article><article class="item" data-id="1-12" data-name="شیره" data-desc="" data-price="100000">
+          <div class="item-main"><h3>شیره</h3></div>
+          <div class="item-side"><span class="price">۱۰۰٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن شیره به سینی سفارش">افزودن</button></div>
+        </article><article class="item" data-id="1-13" data-name="ارده" data-desc="" data-price="100000">
+          <div class="item-main"><h3>ارده</h3></div>
+          <div class="item-side"><span class="price">۱۰۰٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن ارده به سینی سفارش">افزودن</button></div>
+        </article></div>
+    </section><section class="category" id="cat-2">
+      <h2><span>نیمروها</span></h2>
+      <div class="items"><article class="item" data-id="2-0" data-name="نیمرو" data-desc="تخم‌مرغ، ادویه، دورچین" data-price="230000">
+          <div class="item-main"><h3>نیمرو</h3><p class="desc">تخم‌مرغ، ادویه، دورچین</p></div>
+          <div class="item-side"><span class="price">۲۳۰٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن نیمرو به سینی سفارش">افزودن</button></div>
+        </article><article class="item" data-id="2-1" data-name="نیمروی پنیری" data-desc="تخم مرغ، ادویه، پنیر گودا، دورچین" data-price="275000">
+          <div class="item-main"><h3>نیمروی پنیری</h3><p class="desc">تخم مرغ، ادویه، پنیر گودا، دورچین</p></div>
+          <div class="item-side"><span class="price">۲۷۵٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن نیمروی پنیری به سینی سفارش">افزودن</button></div>
+        </article><article class="item" data-id="2-2" data-name="نیمرو بیکن" data-desc="تخم مرغ،بیکن،ادویه،دورچین" data-price="523000">
+          <div class="item-main"><h3>نیمرو بیکن</h3><p class="desc">تخم مرغ،بیکن،ادویه،دورچین</p></div>
+          <div class="item-side"><span class="price">۵۲۳٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن نیمرو بیکن به سینی سفارش">افزودن</button></div>
+        </article><article class="item" data-id="2-3" data-name="نیمرو دنبه" data-desc="تخم مرغ،ادویه،دنبه،دورچین" data-price="380000">
+          <div class="item-main"><h3>نیمرو دنبه</h3><p class="desc">تخم مرغ،ادویه،دنبه،دورچین</p></div>
+          <div class="item-side"><span class="price">۳۸۰٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن نیمرو دنبه به سینی سفارش">افزودن</button></div>
+        </article><article class="item" data-id="2-4" data-name="خرمارون" data-desc="تخم‌مرغ، خرما، ادویه، دورچین" data-price="285000">
+          <div class="item-main"><h3>خرمارون</h3><p class="desc">تخم‌مرغ، خرما، ادویه، دورچین</p></div>
+          <div class="item-side"><span class="price">۲۸۵٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن خرمارون به سینی سفارش">افزودن</button></div>
+        </article><article class="item" data-id="2-5" data-name="سالاد تخم‌مرغ" data-desc="تخم‌مرغ آب‌پز، کاهو، گوجه گیلاسی، خیار، خیارشور، ذرت، شوید تازه، پیاز قرمزسس مخصوص رژیمی" data-price="250000">
+          <div class="item-main"><h3>سالاد تخم‌مرغ</h3><p class="desc">تخم‌مرغ آب‌پز، کاهو، گوجه گیلاسی، خیار، خیارشور، ذرت، شوید تازه، پیاز قرمزسس مخصوص رژیمی</p></div>
+          <div class="item-side"><span class="price">۲۵۰٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن سالاد تخم‌مرغ به سینی سفارش">افزودن</button></div>
+        </article></div>
+    </section><section class="category" id="cat-3">
+      <h2><span>املت ها</span></h2>
+      <div class="items"><article class="item" data-id="3-0" data-name="املت ساده" data-desc="تخم‌مرغ، پورۀ گوجه، رب گوجه، ادویه، دورچین" data-price="298000">
+          <div class="item-main"><h3>املت ساده</h3><p class="desc">تخم‌مرغ، پورۀ گوجه، رب گوجه، ادویه، دورچین</p></div>
+          <div class="item-side"><span class="price">۲۹۸٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن املت ساده به سینی سفارش">افزودن</button></div>
+        </article><article class="item" data-id="3-1" data-name="املت سبزیجات" data-desc="تخم‌مرغ، قارچ،فلفل دلمه‌ای، ادویه، دورچین" data-price="357000">
+          <div class="item-main"><h3>املت سبزیجات</h3><p class="desc">تخم‌مرغ، قارچ،فلفل دلمه‌ای، ادویه، دورچین</p></div>
+          <div class="item-side"><span class="price">۳۵۷٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن املت سبزیجات به سینی سفارش">افزودن</button></div>
+        </article><article class="item" data-id="3-2" data-name="املت سوسیس" data-desc="تخم‌مرغ، سوسیس، پوره‌ی گوجه، رب گوجه، ادویه، دورچین" data-price="380000">
+          <div class="item-main"><h3>املت سوسیس</h3><p class="desc">تخم‌مرغ، سوسیس، پوره‌ی گوجه، رب گوجه، ادویه، دورچین</p></div>
+          <div class="item-side"><span class="price">۳۸۰٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن املت سوسیس به سینی سفارش">افزودن</button></div>
+        </article></div>
+    </section><section class="category" id="cat-4">
+      <h2><span>افزودنی ها (صبحانه گرم)</span></h2>
+      <div class="items"><article class="item" data-id="4-0" data-name="گردو" data-desc="" data-price="100000">
+          <div class="item-main"><h3>گردو</h3></div>
+          <div class="item-side"><span class="price">۱۰۰٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن گردو به سینی سفارش">افزودن</button></div>
+        </article><article class="item" data-id="4-1" data-name="زیتون" data-desc="" data-price="120000">
+          <div class="item-main"><h3>زیتون</h3></div>
+          <div class="item-side"><span class="price">۱۲۰٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن زیتون به سینی سفارش">افزودن</button></div>
+        </article><article class="item" data-id="4-2" data-name="پنیر گودا" data-desc="" data-price="35000">
+          <div class="item-main"><h3>پنیر گودا</h3></div>
+          <div class="item-side"><span class="price">۳۵٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن پنیر گودا به سینی سفارش">افزودن</button></div>
+        </article><article class="item" data-id="4-3" data-name="تخم مرغ اضافه" data-desc="" data-price="50000">
+          <div class="item-main"><h3>تخم مرغ اضافه</h3></div>
+          <div class="item-side"><span class="price">۵۰٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن تخم مرغ اضافه به سینی سفارش">افزودن</button></div>
+        </article><article class="item" data-id="4-4" data-name="گوجه و خیار" data-desc="" data-price="70000">
+          <div class="item-main"><h3>گوجه و خیار</h3></div>
+          <div class="item-side"><span class="price">۷۰٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن گوجه و خیار به سینی سفارش">افزودن</button></div>
+        </article><article class="item" data-id="4-5" data-name="سبزی" data-desc="" data-price="70000">
+          <div class="item-main"><h3>سبزی</h3></div>
+          <div class="item-side"><span class="price">۷۰٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن سبزی به سینی سفارش">افزودن</button></div>
+        </article><article class="item" data-id="4-6" data-name="ماست" data-desc="" data-price="80000">
+          <div class="item-main"><h3>ماست</h3></div>
+          <div class="item-side"><span class="price">۸۰٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن ماست به سینی سفارش">افزودن</button></div>
+        </article><article class="item" data-id="4-7" data-name="ترشی" data-desc="" data-price="50000">
+          <div class="item-main"><h3>ترشی</h3></div>
+          <div class="item-side"><span class="price">۵۰٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن ترشی به سینی سفارش">افزودن</button></div>
+        </article></div>
+    </section><section class="category" id="cat-5">
+      <h2><span>آش ها</span></h2>
+      <div class="items"><article class="item" data-id="5-0" data-name="آش ترخینه / تر آو" data-desc="ترخینه، عدس، سبزیجات معطر، ادویه" data-price="267000">
+          <div class="item-main"><h3>آش ترخینه / تر آو</h3><p class="desc">ترخینه، عدس، سبزیجات معطر، ادویه</p></div>
+          <div class="item-side"><span class="price">۲۶۷٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن آش ترخینه / تر آو به سینی سفارش">افزودن</button></div>
+        </article><article class="item" data-id="5-1" data-name="عدسی کردی/ نژو آو" data-desc="عدس، پیازداغ، پونه، ادویه" data-price="273000">
+          <div class="item-main"><h3>عدسی کردی/ نژو آو</h3><p class="desc">عدس، پیازداغ، پونه، ادویه</p></div>
+          <div class="item-side"><span class="price">۲۷۳٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن عدسی کردی/ نژو آو به سینی سفارش">افزودن</button></div>
+        </article><article class="item" data-id="5-2" data-name="آش نخود/ نخو آو" data-desc="نخود، پیازداغ، ادویه" data-price="290000">
+          <div class="item-main"><h3>آش نخود/ نخو آو</h3><p class="desc">نخود، پیازداغ، ادویه</p></div>
+          <div class="item-side"><span class="price">۲۹۰٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن آش نخود/ نخو آو به سینی سفارش">افزودن</button></div>
+        </article><article class="item" data-id="5-3" data-name="خوراک لوبیا" data-desc="لوبیا، رب گوجه، ادویه" data-price="250000">
+          <div class="item-main"><h3>خوراک لوبیا</h3><p class="desc">لوبیا، رب گوجه، ادویه</p></div>
+          <div class="item-side"><span class="price">۲۵۰٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن خوراک لوبیا به سینی سفارش">افزودن</button></div>
+        </article></div>
+    </section><section class="category" id="cat-6">
+      <h2><span>شیرینی</span></h2>
+      <div class="items"><article class="item" data-id="6-0" data-name="حلوا" data-desc="" data-price="130000">
+          <div class="item-main"><h3>حلوا</h3></div>
+          <div class="item-side"><span class="price">۱۳۰٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن حلوا به سینی سفارش">افزودن</button></div>
+        </article><article class="item" data-id="6-1" data-name="بژی" data-desc="" data-price="20000">
+          <div class="item-main"><h3>بژی</h3></div>
+          <div class="item-side"><span class="price">۲۰٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن بژی به سینی سفارش">افزودن</button></div>
+        </article><article class="item" data-id="6-2" data-name="کوکی" data-desc="" data-price="90000">
+          <div class="item-main"><h3>کوکی</h3></div>
+          <div class="item-side"><span class="price">۹۰٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن کوکی به سینی سفارش">افزودن</button></div>
+        </article></div>
+    </section><section class="category" id="cat-7">
+      <h2><span>نوشیدنی‌های گرم</span></h2>
+      <div class="items"><article class="item" data-id="7-0" data-name="چای ایرانی" data-desc="" data-price="50000">
+          <div class="item-main"><h3>چای ایرانی</h3></div>
+          <div class="item-side"><span class="price">۵۰٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن چای ایرانی به سینی سفارش">افزودن</button></div>
+        </article><article class="item" data-id="7-1" data-name="قهوه‌ی دمی" data-desc="دستگاه فرانسه" data-price="125000">
+          <div class="item-main"><h3>قهوه‌ی دمی</h3><p class="desc">دستگاه فرانسه</p></div>
+          <div class="item-side"><span class="price">۱۲۵٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن قهوه‌ی دمی به سینی سفارش">افزودن</button></div>
+        </article><article class="item" data-id="7-2" data-name="قهوه‌ی کردی" data-desc="" data-price="180000">
+          <div class="item-main"><h3>قهوه‌ی کردی</h3></div>
+          <div class="item-side"><span class="price">۱۸۰٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن قهوه‌ی کردی به سینی سفارش">افزودن</button></div>
+        </article><article class="item" data-id="7-3" data-name="قهوه ی ترک" data-desc="" data-price="90000">
+          <div class="item-main"><h3>قهوه ی ترک</h3></div>
+          <div class="item-side"><span class="price">۹۰٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن قهوه ی ترک به سینی سفارش">افزودن</button></div>
+        </article><article class="item" data-id="7-4" data-name="دمنوش" data-desc="" data-price="90000">
+          <div class="item-main"><h3>دمنوش</h3></div>
+          <div class="item-side"><span class="price">۹۰٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن دمنوش به سینی سفارش">افزودن</button></div>
+        </article><article class="item" data-id="7-5" data-name="شیر عسل" data-desc="" data-price="180000">
+          <div class="item-main"><h3>شیر عسل</h3></div>
+          <div class="item-side"><span class="price">۱۸۰٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن شیر عسل به سینی سفارش">افزودن</button></div>
+        </article></div>
+    </section><section class="category" id="cat-8">
+      <h2><span>نوشیدنی‌های سرد</span></h2>
+      <div class="items"><article class="item" data-id="8-0" data-name="آب" data-desc="" data-price="30000">
+          <div class="item-main"><h3>آب</h3></div>
+          <div class="item-side"><span class="price">۳۰٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن آب به سینی سفارش">افزودن</button></div>
+        </article><article class="item" data-id="8-1" data-name="دوغ" data-desc="" data-price="80000">
+          <div class="item-main"><h3>دوغ</h3></div>
+          <div class="item-side"><span class="price">۸۰٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن دوغ به سینی سفارش">افزودن</button></div>
+        </article><article class="item" data-id="8-2" data-name="نوشابه" data-desc="" data-price="90000">
+          <div class="item-main"><h3>نوشابه</h3></div>
+          <div class="item-side"><span class="price">۹۰٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن نوشابه به سینی سفارش">افزودن</button></div>
+        </article><article class="item" data-id="8-3" data-name="ماءالشعیر" data-desc="" data-price="100000">
+          <div class="item-main"><h3>ماءالشعیر</h3></div>
+          <div class="item-side"><span class="price">۱۰۰٬۰۰۰ <small>تومان</small></span>
+          <button class="add" type="button" aria-label="افزودن ماءالشعیر به سینی سفارش">افزودن</button></div>
+        </article></div>
+    </section>
+<p class="empty" id="empty">چیزی پیدا نشد.</p>
+</main>
+<footer>
+  <p class="name">صبحانه‌سرای ساج</p>
+  <p class="slogan">روایتی کهن به دور آتش</p>
+  <p>کرمانشاه، چهارراه سنگر، ابتدای سی‌متری دوم، نبش کوچه‌ی لادن ۵</p>
+  <p>ساعت کاری: ۶:۰۰ تا ۱۳:۰۰</p>
+</footer>
+<div class="strip"></div>
+
+<button class="tray-bar" id="trayBar" type="button">
+  <span>سینی سفارش <span class="count" id="trayCount">۰</span></span>
+  <span id="trayTotal">۰ تومان</span>
+</button>
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="سینی سفارش">
+  <button class="close" id="closeDrawer" type="button" aria-label="بستن">✕</button>
+  <h2>سینی سفارش</h2>
+  <div id="lines"></div>
+  <div class="total"><span>جمع کل</span><span id="grandTotal">۰ تومان</span></div>
+  <button class="copy" id="copyBtn" type="button">کپی متن سفارش</button>
+</aside>
+
+<script>
+const fa = n => n.toLocaleString("fa-IR");
+const items = [...document.querySelectorAll(".item")];
+const byId = Object.fromEntries(items.map(el => [el.dataset.id, {
+  name: el.dataset.name, price: +el.dataset.price }]));
+const tray = new Map();
+
+const trayBar = document.getElementById("trayBar"),
+      drawer = document.getElementById("drawer"),
+      overlay = document.getElementById("overlay"),
+      linesEl = document.getElementById("lines");
+
+function totals() {
+  let count = 0, sum = 0;
+  for (const [id, q] of tray) { count += q; sum += q * byId[id].price; }
+  return {count, sum};
+}
+function renderTray() {
+  const {count, sum} = totals();
+  document.getElementById("trayCount").textContent = fa(count);
+  document.getElementById("trayTotal").textContent = fa(sum) + " تومان";
+  document.getElementById("grandTotal").textContent = fa(sum) + " تومان";
+  trayBar.classList.toggle("show", count > 0);
+  linesEl.innerHTML = [...tray].map(([id, q]) => `
+    <div class="line">
+      <span class="nm">${byId[id].name}</span>
+      <span class="qty">
+        <button type="button" data-act="dec" data-id="${id}" aria-label="کم کردن">−</button>
+        <span class="n">${fa(q)}</span>
+        <button type="button" data-act="inc" data-id="${id}" aria-label="زیاد کردن">+</button>
+      </span>
+      <span class="lp">${fa(q * byId[id].price)} تومان</span>
+    </div>`).join("");
+}
+items.forEach(el => el.querySelector(".add").addEventListener("click", () => {
+  const id = el.dataset.id;
+  tray.set(id, (tray.get(id) || 0) + 1);
+  renderTray();
+}));
+linesEl.addEventListener("click", e => {
+  const btn = e.target.closest("button[data-act]"); if (!btn) return;
+  const id = btn.dataset.id, q = (tray.get(id) || 0) + (btn.dataset.act === "inc" ? 1 : -1);
+  q > 0 ? tray.set(id, q) : tray.delete(id);
+  renderTray();
+  if (tray.size === 0) closeTray();
+});
+function openTray() { drawer.classList.add("show"); overlay.classList.add("show"); }
+function closeTray() { drawer.classList.remove("show"); overlay.classList.remove("show"); }
+trayBar.addEventListener("click", openTray);
+overlay.addEventListener("click", closeTray);
+document.getElementById("closeDrawer").addEventListener("click", closeTray);
+
+document.getElementById("copyBtn").addEventListener("click", async e => {
+  const {sum} = totals();
+  const text = ["سفارش صبحانه‌سرای ساج",
+    ...[...tray].map(([id, q]) =>
+      `${byId[id].name} × ${fa(q)} — ${fa(q * byId[id].price)} تومان`),
+    `جمع کل: ${fa(sum)} تومان`].join("\n");
+  try { await navigator.clipboard.writeText(text); }
+  catch {
+    const ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta);
+    ta.select(); document.execCommand("copy"); ta.remove();
+  }
+  const btn = e.currentTarget, old = btn.textContent;
+  btn.textContent = "کپی شد"; btn.classList.add("done");
+  setTimeout(() => { btn.textContent = old; btn.classList.remove("done"); }, 1800);
+});
+
+const norm = s => s.replace(/ي/g, "ی").replace(/ك/g, "ک").replace(/‌/g, " ").trim();
+document.getElementById("search").addEventListener("input", e => {
+  const q = norm(e.target.value);
+  let anyVisible = false;
+  document.querySelectorAll(".category").forEach(sec => {
+    let secVisible = false;
+    sec.querySelectorAll(".item").forEach(el => {
+      const hit = !q || norm(el.dataset.name + " " + el.dataset.desc).includes(q);
+      el.style.display = hit ? "" : "none";
+      secVisible ||= hit;
+    });
+    sec.style.display = secVisible ? "" : "none";
+    anyVisible ||= secVisible;
+  });
+  document.getElementById("empty").style.display = anyVisible ? "none" : "block";
+});
+
+const pills = [...document.querySelectorAll(".pill")];
+const spy = new IntersectionObserver(es => es.forEach(en => {
+  if (en.isIntersecting) pills.forEach(p =>
+    p.classList.toggle("active", p.getAttribute("href") === "#" + en.target.id));
+}), {rootMargin: "-40% 0px -55% 0px"});
+document.querySelectorAll(".category").forEach(s => spy.observe(s));
+</script>
+</body>
+</html>
