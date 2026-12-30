@@ -52,7 +52,7 @@ h1 .dot{color:var(--red)}
 
 /* ---------- sticky nav ---------- */
 .nav{position:sticky;top:0;z-index:40;background:rgba(246,236,215,.94);backdrop-filter:blur(10px);border-block:1.5px solid var(--line)}
-.nav-inner{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:12px;padding-bottom:12px}
+.nav-inner{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;padding-top:12px;padding-bottom:12px}
 body.has-tray footer{padding-bottom:104px}
 .nav-rail{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;flex:1 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;cursor:grab;padding:2px;
   mask-image:linear-gradient(to left,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
@@ -144,6 +144,7 @@ footer{margin-top:76px}
   .hero-art{max-width:430px;margin:0 auto;width:100%}
   .hero-art img{aspect-ratio:4/3.9}
   .items{grid-template-columns:1fr}
+  .nav-inner{flex-wrap:wrap}
   .nav-rail{flex:1 1 100%;order:1}
   .search{margin-inline-start:0;width:100%;flex:1 1 100%;order:2}
   .search input{width:100%}
